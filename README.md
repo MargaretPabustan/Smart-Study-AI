@@ -5,6 +5,7 @@ This project demonstrates the practical application of Object-Oriented Programmi
 
 1. Classes and Objects (Student, Subject, Task, StudySession, Reminder, Planner)
 2. Encapsulation (The use of private attributes)
+3. Object Collaboration
 
 
 This planner is designed to simulate real-world task management for students in a console-based Python Application.

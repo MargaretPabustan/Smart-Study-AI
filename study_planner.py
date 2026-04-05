@@ -33,7 +33,6 @@ class Task:
         return self.__status
     def getStudySession(self):
         return self.__studySession
-
     def getSubject(self):
         return self.__subject
     
@@ -63,14 +62,14 @@ class Task:
         self.__description = description
         return f"Task description updated to '{self.__description}'."
 
-
     #-------------------------
     # Utility Methods - Mark task as complete, checks whether the deadline has passed, update task details (Extra helpful features for students to manage their tasks effectively)
-
+    #-------------------------
     def markComplete(self):
         """Marks the task as complete."""
         self.__status = "Complete"
         return f"The task '{self.__title}' has been marked as complete."
+    
     def isOverdue(self):
         """Checks if the task is overdue."""
         today = datetime.today()
@@ -85,8 +84,6 @@ class Task:
         """Updates deadline for the task, based on student's preference and returns a confirmation message"""
         self.__deadline = newDeadline
         return f"The deadline for task '{self.__title}' has been updated to {newDeadline}."
-
-    
 
 
 # -------------------------
@@ -104,7 +101,6 @@ class StudySession:
         duration(float): Duration of study session in hours
         task(Task): The task associated with the study session
         """
-        
         self.__sessionId = sessionId
         self.__date = date
         self.__duration = duration
@@ -112,6 +108,7 @@ class StudySession:
 
     def __str__(self):
         return f"Session ID: {self.__sessionId}, Date: {self.__date}, Duration: {self.__duration} hours, Task: {self.__task.getTitle()}"
+    
     #-------------------------
     #Getter Methods - Return values like sessionId, date, duration, task
     #-------------------------
@@ -123,11 +120,13 @@ class StudySession:
     
     def getDuration(self):
         return self.__duration
+    
     def getTask(self):
         return self.__task
     
     #-------------------------
     #Setter Methods - Update values for attributes (date, duration, task)
+    #-------------------------
     def setDate(self,newDate):
         self.__date = newDate
 
@@ -139,6 +138,7 @@ class StudySession:
 
     #-------------------------
     # Utility Methods - Schedule study session, cancel study session, update study session details (Extra helpful features for students to manage their schedules efficiently)
+    #-------------------------
     def schedule(self):
         return f"Study session for task '{self.__task.getTitle()}' scheduled on '{self.__date}' for '{self.__duration}' hours."
 
@@ -169,6 +169,7 @@ class Reminder:
 
     #-------------------------
     #Getter Methods - Return values like reminderId, message, dateTime, task
+    #-------------------------
     def getReminderId(self):
         return self.__reminderId
 
@@ -183,6 +184,7 @@ class Reminder:
     
     #-------------------------
     #Setter Methods - Update values for attributes (message, dateTime, task)
+    #-------------------------
     def setMessage(self, message):
         self.__message = message
 
@@ -194,6 +196,7 @@ class Reminder:
 
     #-------------------------
     # Utility Methods - Schedule reminder and notify student for a task
+    #-------------------------
     def schedule(self, dateTime=None):
         if dateTime:
             self.__dateTime = dateTime
@@ -215,14 +218,13 @@ class Subject:
         self.__priority = priority
         self.__tasks = []
 
-    
-
     def __str__(self):
         tasks_str = "\n    ".join(str(task) for task in self.__tasks) if self.__tasks else "No Tasks"
         return f"Subject ID: {self.__subjectId}, Name: {self.__name}, Priority: {self.__priority}\n  Tasks:\n    {tasks_str}"
 
     #-------------------------
     #Getter Methods - Return values like subjectId, name, priority, tasks
+    #-------------------------
     def getSubjectId(self):
         return self.__subjectId
     def getName(self):
@@ -234,6 +236,7 @@ class Subject:
     
     #-------------------------
     #Setter Methods - Update values for attributes (name, priority) 
+    #-------------------------
     def setName(self,name):
         self.__name = name
 
@@ -243,13 +246,13 @@ class Subject:
 
     #-------------------------
     # Utility Methods - Add task to subject and link task back to subject #
+    #-------------------------
     def addTask(self, task):
         """Adds a task to the subject and links the task back to this subject. Returns a confirmation message."""
         task.setSubject(self) # Link the task back to this subject
-        self.__tasks.append(task) #The task is added to the subject's internal task list (which explains the 2 loops in lines 310 to 313, where we loop through subjects and then tasks within each subject to get all tasks for the student)
+        self.__tasks.append(task) 
         return f"Task '{task.getTitle()}' added to subject '{self.__name}'."
 
-    
 
 # -------------------------
 # Student Class
@@ -266,11 +269,12 @@ class Student:
     
     #Prints Student details in a clean string format
     def __str__(self):
-    #This is telling python to structure the list content nicely if the list exists, ifnot just display No Subjects
         subjects_str = "\n  ".join(str(subject) for subject in self.__subjects) if self.__subjects else "No Subjects"
         return f"Student ID: {self.__studentId}, Name: {self.__name}, Email: {self.__email}\nSubjects:\n  {subjects_str}"
+
     #-------------------------
     #Getter methods - Return values like studentId, name, email, subjects
+    #-------------------------
     def getStudentId(self):
         return self.__studentId
     def getName(self):
@@ -282,6 +286,7 @@ class Student:
 
     #-------------------------
     #Setter Methods - Update values for attributes (name, email)
+    #-------------------------
     def setName(self, name):
         self.__name = name
 
@@ -290,7 +295,7 @@ class Student:
 
     #-------------------------
     # Utility Methods - Returns confirmation message when subject is added to student's planner
-
+    #-------------------------
     def addSubject(self, subject):
         self.__subjects.append(subject)
         return f"Subject '{subject.getName()}' added to {self.__name}'s planner."
@@ -304,15 +309,29 @@ class Student:
 
     def getSimpleSchedule(self):
         """Generates a simple list for all students' tasks, with their details"""
-        #Create an empty list called schedule, we will put all the task info inside this list
         schedule = []
-        #Loop through the subjects the student has
         for subject in self.__subjects:
-        #Loop through the tasks for each subject,add task details (title, subject name, deadline, status) to the schedule list
             for task in subject.getTasks():
-                schedule.append(f"{task.getTitle()} (Subject: {subject.getName()}) - Deadline: {task.getDeadline()} - Status: {task.getStatus()}")
+                try:
+                    session = task.getStudySession()
+                    if session:
+                        schedule.append(
+                            f"{task.getTitle()} (Subject: {subject.getName()}) - "
+                            f"Deadline: {task.getDeadline()} - Status: {task.getStatus()} - "
+                            f"Study Session: {session.getDate()} ({session.getDuration()}h)"
+                        )
+                    else:
+                        schedule.append(
+                            f"{task.getTitle()} (Subject: {subject.getName()}) - "
+                            f"Deadline: {task.getDeadline()} - Status: {task.getStatus()} - "
+                            f"No Study Session"
+                        )
+
+                except Exception as e:
+                    schedule.append(f"Error with task '{task.getTitle()}': {e}")
+
         return schedule
-    
+
 
 # -------------------------
 # Planner Class
@@ -324,11 +343,13 @@ class Planner:
 
     #-------------------------
     #Getter Methods - Return values like student
+    #-------------------------
     def getStudent(self):
         return self.__student
     
     #-------------------------
     # Utility Methods - Generate schedule for all tasks, prioritise tasks based on subject priority and
+    #-------------------------
     def generateSchedule(self):
         """Generates a detailed schedule of all tasks and study sessions."""
         schedule = []
@@ -342,60 +363,52 @@ class Planner:
                 schedule.append(f"Task '{task.getTitle()}' (Subject: {subjectName}) has no scheduled study session yet.")
         return schedule
 
-
     def prioritizeTasks(self):
-            """Returns tasks sorted by subject priority, status and deadline."""
-            #This method sorts the student's task based on priority, status and deadline
-            #Gets all task the student has
-            all_tasks = self.__student.getTasks() 
-            
-            #Orders task based on status (incomplete tasks come before complete tasks)
-            def status_order(status):
-                #Marks task incomplete with 0, and complete with 1, so that incomplete tasks are sorted first.
-                return 0 if status == "Incomplete" else 1 # Incomplete first
-            
-            #def PrioritizeTasks()
-            #Make a new sorted list of tasks based on priority, status and deadline, using the current list all_tasks
-            sorted_tasks = sorted(
-                all_tasks,
-                #key=lambda Tells python how to decide the order when sorting the list of tasks, looks at priority first, then status then deadline
-                key=lambda t: ( #t: Looks at one task at a time
-                    t.getSubject().getPriority(),#Get priority method from Subject class, lower number means higher priority will be sorted first
-                     status_order(t.getStatus()), #Get status of tasks first (From Task Class), those that are incomplete (0) will be sorted before complete (1)
-                    datetime.strptime(t.getDeadline(), "%Y-%m-%d"), #Looks at the task's deadline (Task Class), convert it into datetime format, earlier deadlines come first#
-                   
-                )
+        """Returns tasks sorted by subject priority, status and deadline."""
+        all_tasks = self.__student.getTasks() 
+        
+        def status_order(status):
+            return 0 if status == "Incomplete" else 1 # Incomplete first
+        
+        sorted_tasks = sorted(
+            all_tasks,
+            key=lambda t: (
+                t.getSubject().getPriority(),
+                status_order(t.getStatus()),
+                datetime.strptime(t.getDeadline(), "%Y-%m-%d"),
             )
-            return sorted_tasks
-
+        )
+        return sorted_tasks
 
     def suggestStudySession(self, default_duration=2, start_date=None):
-            """Automatically suggests study sessions for tasks without a session."""
-            if start_date is None:
-                start_date = datetime.today().strftime('%Y-%m-%d')
-            suggestions = []
-            for task in self.__student.getTasks():
-                if not task.getStudySession():  # Uses getter method
-                    session = StudySession(
-                        sessionId=f"SS-{task.getTaskId()}",
-                        date=start_date,
-                        duration=default_duration,
-                        task=task
-                    )
-                    task.setStudySession(session)  # Link the session to the task
-                    suggestions.append(session.schedule())
-            return suggestions
+        """Automatically suggests study sessions for tasks without a session."""
+        if start_date is None:
+            start_date = datetime.today().strftime('%Y-%m-%d')
+        suggestions = []
+        for task in self.__student.getTasks():
+            if not task.getStudySession():
+                session = StudySession(
+                    sessionId=f"SS-{task.getTaskId()}",
+                    date=start_date,
+                    duration=default_duration,
+                    task=task
+                )
+                task.setStudySession(session)  # Link the session to the task
+                suggestions.append(session.schedule())
+        return suggestions
 
 
-# -------------------------
+# =========================
 # TEST CODE
-# -------------------------
+# =========================
+
 # 1. Initialise Student object and display their details
 student = Student(studentId = "S001", name = "Sarah", email = "sarah@example.com")
 print("=== Student Info ===")
 print(student)
 print()
-# 2. Initialise Subjects and display their details (e.g. subjectId/code, name, priority)
+
+# 2. Initialise Subjects and display their details
 devops = Subject(subjectId = "C237", name = "DevOps", priority = 1)
 math = Subject(subjectId = "M101", name = "Mathematics", priority = 2)
 networking = Subject(subjectId = "C326", name = "Networking", priority = 3)
@@ -433,21 +446,16 @@ math.addTask(task2)
 networking.addTask(task3)
 
 print("=== After Adding Tasks to Subjects ===")
-
 print(devops)
 print(math)
 print(networking)
 
-#4. Initialise study sessions that are linked to tasks (Creates a study tracker for students)
+# 4. Initialise study sessions that are linked to tasks
 session1 = StudySession(sessionId="SS001", date = "2026-10-01", duration=2, task=task1)
 session2 = StudySession(sessionId="SS002", date = "2026-10-02", duration=1.5, task=task2)
 session3 = StudySession(sessionId="SS003", date = "2026-10-03", duration=3, task=task3)
 
-# Set study session for tasks (Linking each study sessions to its respective task)
-# For this assignment/revision task, the student studied for this duration
-#It's essentially a study tracker
-
-
+# (Optionally, link these sessions manually if you want)
 task1.setStudySession(session1)
 task2.setStudySession(session2)
 task3.setStudySession(session3)
@@ -455,6 +463,8 @@ task3.setStudySession(session3)
 print("=== Study Sessions ===")
 print(session1)
 print(session2)
+print(session3)
+print()
 
 #5. Create reminders for tasks
 reminder1 = Reminder(reminderId = "R001", message = "Start DevOps Assignment", dateTime = "2026-10-01 12:00", task=task1)
@@ -465,9 +475,10 @@ print("=== Reminders ===")
 print(reminder1)
 print(reminder2)
 print(reminder3)
+print()
 
-# 6. Generate student's simple schedule
-print("=== Simple Schedule ===")
+# 6. Generate student's simple schedule (BEFORE suggesting study sessions)
+print("=== Simple Schedule (Before Suggestion) ===")
 for s in student.getSimpleSchedule():
     print(s)
 print()
@@ -484,11 +495,46 @@ else:
     print("All tasks already have study sessions.")
 print()
 
-print("=== Reminders ===")
+# 8. Generate updated schedule AFTER suggestion
+print("=== Updated Schedule (After Suggestion) ===")
+for s in student.getSimpleSchedule():
+    print(s)
+print()
+
+# 9. Send reminders
+print("=== Sending Reminders ===")
 for r in [reminder1, reminder2, reminder3]:
     print(r.sendReminder())
 print()
 
-print("=== Simple Schedule ===")
+# 10. Prioritize tasks using Planner
+print("=== Prioritized Tasks ===")
+prioritized = planner.prioritizeTasks()
+for t in prioritized:
+    subject_name = t.getSubject().getName() if t.getSubject() else "No Subject"
+    print(f"{t.getTitle()} | Subject: {subject_name} | Status: {t.getStatus()} | Deadline: {t.getDeadline()}")
+print()
+
+# 11. Mark a task complete and check overdue status
+print("=== Task Completion & Overdue Check ===")
+print(task1.markComplete())
+print(f"Is '{task2.getTitle()}' overdue? {'Yes' if task2.isOverdue() else 'No'}")
+print(f"Is '{task1.getTitle()}' overdue? {'Yes' if task1.isOverdue() else 'No'}")
+print()
+
+# 12. Update task details
+print("=== Update Task Details ===")
+print(task2.setTitle("Revise Math Lecture Notes"))
+print(task2.setDescription("Review lecture notes and complete highlighted exercises."))
+print(task2.updateDeadline("2026-10-05"))
+print()
+
+# 13. Update study session
+print("=== Update Study Session ===")
+print(session2.update(newDate="2026-10-06", newDuration=2))
+print()
+
+# 14. Final Schedule
+print("=== Final Schedule After Updates ===")
 for s in student.getSimpleSchedule():
     print(s)
