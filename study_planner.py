@@ -354,6 +354,7 @@ class Planner:
                 #Marks task incomplete with 0, and complete with 1, so that incomplete tasks are sorted first.
                 return 0 if status == "Incomplete" else 1 # Incomplete first
             
+            #def PrioritizeTasks()
             #Make a new sorted list of tasks based on priority, status and deadline, using the current list all_tasks
             sorted_tasks = sorted(
                 all_tasks,
