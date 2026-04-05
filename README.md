@@ -53,10 +53,10 @@ This planner is designed to simulate real-world task management for students in 
 
 # Installation/Usage
 
-1. Ensure that Python 3.x is installed
+1. Ensure that Python 3.x is installed 
 
 2. Clone this repository:
-https://github.com/24020804-MargaretPabustan/Smart-Study-Planner-OOP
+git clone https://github.com/24020804-MargaretPabustan/Smart-Study-Planner-OOP
 
 3. Navigate to the project directory:
 cd Smart-Study-Planner-OOP
