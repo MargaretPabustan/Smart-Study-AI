@@ -455,10 +455,7 @@ session1 = StudySession(sessionId="SS001", date = "2026-10-01", duration=2, task
 session2 = StudySession(sessionId="SS002", date = "2026-10-02", duration=1.5, task=task2)
 session3 = StudySession(sessionId="SS003", date = "2026-10-03", duration=3, task=task3)
 
-# (Optionally, link these sessions manually if you want)
-task1.setStudySession(session1)
-task2.setStudySession(session2)
-task3.setStudySession(session3)
+
 
 print("=== Study Sessions ===")
 print(session1)
