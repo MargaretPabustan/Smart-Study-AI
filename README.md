@@ -4,6 +4,13 @@ An **object-oriented study management application** developed individually using
 
 The project demonstrates practical **Object-Oriented Programming (OOP)** concepts through multiple interacting classes, including **Student, Subject, Task, StudySession, Reminder and Planner**.
 
+**GitHub Repository:** [MargaretPabustan/Smart-Study-Planner-OOP](https://github.com/24020804-MargaretPabustan/Smart-Study-Planner-OOP)
+
+**Project Demo Videos:**
+
+**Tech Stack:**
+Python, Jupyter Notebook, datetime
+
 ---
 
 ## Project Motivation
@@ -101,7 +108,7 @@ The system uses multiple interacting objects to represent different aspects of t
 
 ### Object Relationships
 
-The application models relationships between objects through references:
+The application models relationships between objects through object references:
 
 **Student → Subject → Task → StudySession**
 
@@ -233,7 +240,7 @@ Handles scheduling, task prioritisation and study session suggestions for a stud
 * Implemented update functionality for task and study session details
 * Used conditional checks to handle tasks without scheduled study sessions
 * Developed the application as a fully **in-memory system**
-* Implemented a **console-based simulation** rather than a graphical user interface or web application
+* Implemented a **console-based simulation** rather than a graphical or web-based interface
 
 ---
 
@@ -260,7 +267,7 @@ Ensure that **Python 3.x** is installed on your system.
 ### 2. Clone the Repository
 
 ```bash
-git clone https://github.com/MargaretPabustan/Smart-Study-Planner-OOP
+git clone https://github.com/24020804-MargaretPabustan/Smart-Study-Planner-OOP
 ```
 
 ### 3. Navigate to the Project Folder
@@ -301,7 +308,11 @@ Using Python's `datetime` module allowed me to implement deadline parsing, date 
 
 I implemented a sorting system that prioritises tasks according to subject priority, completion status and deadline. This helped me understand how business rules can be translated into program logic.
 
-### 6. System Limitations
+### 6. Handling Missing Study Sessions
+
+I learned how conditional checks can be used to safely handle tasks that do not have an associated study session, preventing errors when generating schedules.
+
+### 7. Understanding System Limitations
 
 Building the project as an in-memory console application also helped me recognise the limitations of non-persistent systems and the role that databases, real-time notifications and user interfaces would play in a more complete application.
 
