@@ -1,234 +1,314 @@
-# Smart Study Planner (OOP Console Application)
+# Smart Study Planner – Python OOP Console Application
 
-An object-oriented study management system that allows students to organise subjects, manage tasks, simulate study sessions, and track academic progress through a structured console-based application.
+An **object-oriented study management application** developed individually using **Python** for an academic project. The system allows students to organise subjects, manage academic tasks, schedule study sessions, create reminders and prioritise academic workloads through a **console-based application**.
 
-This project demonstrates the practical use of Object-Oriented Programming (OOP) in Python, focusing on class relationships, encapsulation, and object collaboration in a realistic academic planning scenario.
+The project demonstrates practical **Object-Oriented Programming (OOP)** concepts through multiple interacting classes, including **Student, Subject, Task, StudySession, Reminder and Planner**.
 
 ---
 
 ## Project Motivation
 
-Students often struggle with organising multiple subjects, tracking deadlines, and planning consistent study schedules.
+Students often need to manage multiple subjects, deadlines and study commitments at the same time. This project was developed as a simplified study planning system to demonstrate how OOP can be used to model and manage these academic activities.
 
-This system was built as a simplified simulation of a study planner to:
-- Organise tasks under subjects
-- Track deadlines and task status
-- Simulate study sessions linked to tasks
-- Provide basic prioritisation of academic workload
-- Improve visibility of student tasks in one system
+The system is designed to:
 
----
-
-## Key Objectives
-
-- Design a modular OOP system using multiple interacting classes
-- Model real-world relationships between Student, Subject, Task, StudySession, Reminder, and Planner
-- Implement basic scheduling and prioritisation logic
-- Demonstrate encapsulation through private attributes and controlled access methods
-- Simulate academic planning in a console-based environment
+* Organise academic tasks under specific subjects
+* Track task deadlines and completion status
+* Associate study sessions with individual tasks
+* Create and simulate task reminders
+* Prioritise tasks based on predefined rules
+* Generate a consolidated study schedule
 
 ---
 
-## Features
+## Key Features
 
 ### Task Management
-- Create tasks with title, description, and deadline
-- Update task details (title, description, deadline, status)
-- Mark tasks as complete
-- Check if a task is overdue using date comparison
+
+* Create academic tasks with titles, descriptions, deadlines and completion status
+* Update task titles, descriptions and deadlines
+* Mark tasks as complete
+* Check whether a task's deadline has passed
 
 ### Subject Organisation
-- Group tasks under specific subjects
-- Assign priority levels to subjects
-- Maintain structured subject-task relationships
 
-### Study Session System
-- Create study sessions linked to specific tasks
-- Update session date and duration
-- Cancel sessions (returns a message; does not delete object)
-- Automatically suggest study sessions for tasks without sessions (basic scheduling)
+* Create subjects with configurable priority levels
+* Organise multiple tasks under individual subjects
+* Link tasks back to their associated subjects
+
+### Study Session Management
+
+* Create study sessions associated with specific tasks
+* Store study session dates and durations
+* Update study session details
+* Simulate session cancellation through console output
 
 ### Reminder System
-- Create reminders linked to tasks
-- Store reminder message and scheduled date/time
-- Simulate sending reminders through printed output
 
-### Planner System
-- Generate a simple schedule for all tasks
-- Suggest study sessions for tasks without existing sessions
-- Prioritise tasks based on:
-  - Subject priority
-  - Task status (Incomplete first)
-  - Deadline (earlier deadlines first)
+* Create reminders linked to individual tasks
+* Store reminder messages and scheduled date/time
+* Simulate sending reminders through console output
+
+### Task Prioritisation
+
+* Automatically sort tasks based on:
+
+  * Subject priority
+  * Task completion status
+  * Deadline
+
+### Study Session Suggestions
+
+* Automatically create study sessions for tasks that do not already have one
+* Apply a default study duration and starting date
+
+### Schedule Generation
+
+* Generate a schedule containing:
+
+  * Task titles
+  * Subjects
+  * Deadlines
+  * Completion status
+  * Associated study sessions
+
+### Deadline Tracking
+
+* Use Python's `datetime` functionality to compare task deadlines against the current date and identify overdue tasks.
 
 ---
 
-## System Design & OOP Principles
+## OOP Implementation
 
 ### Encapsulation
-All class attributes are private and accessed through getter and setter methods to ensure controlled data access.
+
+Private attributes are used within each class, with getter and setter methods providing controlled access to object data.
 
 ### Abstraction
-Each class exposes only necessary functions such as marking tasks complete or scheduling study sessions, while internal data handling remains hidden.
+
+Task management, scheduling, reminders and prioritisation are encapsulated within dedicated class methods, allowing functionality to be performed without directly manipulating internal object data.
 
 ### Object Collaboration
-The system models relationships between objects:
-- A Student contains multiple Subjects
-- A Subject contains multiple Tasks
-- A Task may be linked to a StudySession and a Reminder
-- The Planner operates across all student data
 
-### Composition
-The system is built using hierarchical object relationships:
-- Student → Subjects → Tasks → StudySessions / Reminders
+The system uses multiple interacting objects to represent different aspects of the study planner:
+
+* **Student** manages multiple subjects
+* **Subject** manages multiple tasks
+* **Task** can be associated with a study session and subject
+* **StudySession** is associated with a task
+* **Reminder** is associated with a task
+* **Planner** operates across the student's tasks to generate schedules, prioritise tasks and suggest study sessions
+
+### Object Relationships
+
+The application models relationships between objects through references:
+
+**Student → Subject → Task → StudySession**
+
+**Task → Reminder**
+
+This demonstrates how related objects can collaborate within an object-oriented system.
 
 ---
 
 ## Class Overview
 
 ### Student
-Represents a student and manages all subjects and tasks.
 
-- **Attributes:** studentId, name, email, subjects  
-- **Methods:** addSubject(), getSubjects(), getTasks(), getSimpleSchedule()
+Represents a student who manages their subjects and academic tasks.
 
----
+**Attributes:**
+
+* `studentId`
+* `name`
+* `email`
+* `subjects`
+
+**Key Methods:**
+
+* `addSubject()`
+* `getSubjects()`
+* `getTasks()`
+* `getSimpleSchedule()`
 
 ### Subject
-Represents an academic subject containing multiple tasks.
 
-- **Attributes:** subjectId, name, priority, tasks  
-- **Methods:** addTask(), getTasks(), setName(), setPriority()
+Represents an academic subject containing multiple tasks and a priority level.
 
----
+**Attributes:**
+
+* `subjectId`
+* `name`
+* `priority`
+* `tasks`
+
+**Key Methods:**
+
+* `addTask()`
+* `getTasks()`
+* `setName()`
+* `setPriority()`
 
 ### Task
-Represents a single academic task.
 
-- **Attributes:** taskId, title, description, deadline, status, studySession, subject  
-- **Methods:** markComplete(), updateDeadline(), isOverdue(), setSubject(), setStudySession()
+Represents an individual academic task.
 
----
+**Attributes:**
+
+* `taskId`
+* `title`
+* `description`
+* `deadline`
+* `status`
+* `studySession`
+* `subject`
+
+**Key Methods:**
+
+* `markComplete()`
+* `updateDeadline()`
+* `isOverdue()`
+* `setSubject()`
+* `setStudySession()`
 
 ### StudySession
-Represents a study session linked to a task.
 
-- **Attributes:** sessionId, date, duration, task  
-- **Methods:** schedule(), update(), cancel()
+Represents a study session associated with a specific task.
 
-Note: Cancel method only returns a message and does not remove the session object.
+**Attributes:**
 
----
+* `sessionId`
+* `date`
+* `duration`
+* `task`
+
+**Key Methods:**
+
+* `schedule()`
+* `update()`
+* `cancel()`
+
+> **Note:** The `cancel()` method currently simulates cancellation by returning a confirmation message; it does not remove the study session object.
 
 ### Reminder
-Represents a reminder linked to a task.
 
-- **Attributes:** reminderId, message, dateTime, task  
-- **Methods:** schedule(), sendReminder()
+Represents a reminder associated with a specific task.
 
-Note: Reminders are simulated using printed output.
+**Attributes:**
 
----
+* `reminderId`
+* `message`
+* `dateTime`
+* `task`
+
+**Key Methods:**
+
+* `schedule()`
+* `sendReminder()`
+
+> **Note:** Reminders are simulated through console output and do not generate real notifications.
 
 ### Planner
-Handles scheduling logic and task prioritisation.
 
-- **Attributes:** student  
-- **Methods:** suggestStudySession(), prioritizeTasks(), generateSchedule()
+Handles scheduling, task prioritisation and study session suggestions for a student.
+
+**Attributes:**
+
+* `student`
+
+**Key Methods:**
+
+* `generateSchedule()`
+* `prioritizeTasks()`
+* `suggestStudySession()`
 
 ---
 
 ## Technical Highlights
 
-- Uses Python `datetime` for deadline tracking and overdue checking
-- Implements sorting logic for task prioritisation
-- Demonstrates multi-level object relationships (Student → Subject → Task → Session/Reminder)
-- Handles missing study sessions using conditional checks
-- Fully in-memory system (no database or file storage)
-- Console-based simulation of a study planning system
+* Used Python's `datetime` module for deadline parsing and overdue checking
+* Implemented sorting logic using subject priority, completion status and deadline
+* Used object references to establish relationships between classes
+* Automatically generated study sessions for tasks without existing sessions
+* Implemented update functionality for task and study session details
+* Used conditional checks to handle tasks without scheduled study sessions
+* Developed the application as a fully **in-memory system**
+* Implemented a **console-based simulation** rather than a graphical user interface or web application
 
 ---
 
-## Limitations (Honest System Scope)
+## Limitations
 
-- No persistent storage (data resets when program ends)
-- Study session scheduling is not time-optimized or calendar-aware
-- Reminder system is simulated (no real notifications or alerts)
-- Planner uses basic rule-based logic (not AI or predictive scheduling)
+As a console-based academic project, the system has several limitations:
+
+* No persistent storage; data resets when the program terminates
+* No database integration
+* Study sessions are not integrated with a real calendar
+* Suggested study sessions use a basic default duration and date
+* Reminders are simulated and do not send real notifications
+* Task prioritisation uses predefined rules rather than AI or predictive algorithms
+* No graphical or web-based user interface
 
 ---
 
 ## Installation & Usage
 
 ### 1. Install Python
-- Ensure Python 3.x is installed on your system.
 
-### 2. Clone Repository
+Ensure that **Python 3.x** is installed on your system.
 
-- git clone https://github.com/24020804-MargaretPabustan/Smart-Study-Planner-OOP
+### 2. Clone the Repository
 
-### 3. Navigate to Project Folder
-- cd Smart-Study-Planner-OOP
+```bash
+git clone https://github.com/MargaretPabustan/Smart-Study-Planner-OOP
+```
 
-### 4. Run Program
-- python study_planner.py
+### 3. Navigate to the Project Folder
 
-### Summary
+```bash
+cd Smart-Study-Planner-OOP
+```
 
-This project demonstrates a structured object-oriented system applied to academic task management. It showcases fundamental software engineering concepts such as encapsulation, composition, and object collaboration through a realistic student planner simulation.
+### 4. Run the Program
 
-While simplified, it reflects how modular design and class relationships can be used to model real-world systems in Python.
+```bash
+python study_planner.py
+```
+
+---
 
 ## What I Learned
-What I Learned
 
-During the development of this project, I strengthened both my programming fundamentals and system design thinking through practical implementation of an object-oriented system.
+Developing this project strengthened my understanding of **object-oriented programming and software design** through practical implementation.
 
-1. Object-Oriented Design in Practice
+### 1. Object-Oriented Design
 
-I learned how to design a system using multiple interacting classes rather than writing everything in a single script. This helped me understand how real-world systems are broken down into modular components such as Student, Subject, Task, and Planner.
+I learned how to break a problem into multiple classes with distinct responsibilities instead of implementing the entire system in a single script.
 
-2. Encapsulation and Data Protection
+### 2. Encapsulation
 
-By using private attributes and getter/setter methods, I understood how encapsulation helps protect internal data while still allowing controlled access. This made the system more structured and reduced unintended direct modifications.
+Using private attributes and getter/setter methods helped me understand how encapsulation can be used to control access to object data.
 
-3. Object Relationships and Composition
+### 3. Object Relationships
 
-I learned how objects can be linked together to form a hierarchy:
+I learned how objects can interact and reference one another to represent real-world relationships, such as subjects containing tasks and tasks being associated with study sessions.
 
-A Student contains multiple Subjects
-A Subject contains multiple Tasks
-A Task can be linked to StudySessions and Reminders
+### 4. Date and Time Handling
 
-This helped me understand how real systems model relationships between entities.
+Using Python's `datetime` module allowed me to implement deadline parsing, date comparison and overdue checking.
 
-4. Working with Dates and Time Logic
+### 5. Rule-Based Prioritisation
 
-Using Python’s datetime, I learned how to:
+I implemented a sorting system that prioritises tasks according to subject priority, completion status and deadline. This helped me understand how business rules can be translated into program logic.
 
-Compare dates for overdue task detection
-Parse string dates into usable objects
-Implement simple deadline-based logic
-5. Basic Scheduling and Prioritisation Logic
+### 6. System Limitations
 
-I implemented a rule-based sorting system in the Planner using:
+Building the project as an in-memory console application also helped me recognise the limitations of non-persistent systems and the role that databases, real-time notifications and user interfaces would play in a more complete application.
 
-Subject priority
-Task status (Incomplete vs Complete)
-Deadline urgency
+---
 
-This taught me how simple business rules can be translated into functional logic.
+## Summary
 
-6. Handling Missing Data Safely
+The Smart Study Planner demonstrates how **Python OOP principles can be applied to a realistic academic planning scenario**. Through six interacting classes, the project implements task management, subject organisation, study session scheduling, reminders, deadline tracking and rule-based task prioritisation.
 
-I learned how to prevent runtime errors using conditional checks (e.g., tasks without study sessions), which improved the robustness of the system.
-
-7. Limitations of a Console-Based System
-
-I also realised the constraints of a non-persistent system:
-
-Data resets after program execution
-No real-time scheduling or notifications
-No database storage layer
-
-This helped me understand the importance of backend persistence in real applications.
+While intentionally simplified for an academic project, the system provides practical experience in **class design, encapsulation, object relationships, data handling and basic scheduling logic**.
