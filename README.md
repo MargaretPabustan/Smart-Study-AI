@@ -3,6 +3,7 @@
 SmartStudy AI is a Streamlit study-planning dashboard that helps students organise coursework and decide what to work on next. Tasks are grouped by subject, tracked as pending or completed, and assigned a High, Low or Medium priority by a scikit-learn Decision Tree. 
 
 [SmartStudy AI · Streamlit](https://smart-study-ai-by-margaret.streamlit.app/)
+[Youtube Link](https://youtu.be/JedPoCVsfeI)
 
 ## Features
 
