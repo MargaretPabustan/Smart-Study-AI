@@ -1,325 +1,96 @@
-# Smart Study Planner – Python OOP Console Application
+# SmartStudy AI
 
-An **object-oriented study management application** developed individually using **Python** for an academic project. The system allows students to organise subjects, manage academic tasks, schedule study sessions, create reminders and prioritise academic workloads through a **console-based application**.
+SmartStudy AI is a Streamlit study-planning dashboard that helps students organise coursework and decide what to work on next. Tasks are grouped by subject, tracked as pending or completed, and assigned a High, Low or Medium priority by a scikit-learn Decision Tree. 
 
-The project demonstrates practical **Object-Oriented Programming (OOP)** concepts through multiple interacting classes, including **Student, Subject, Task, StudySession, Reminder and Planner**.
+## Features
 
-**GitHub Repository:** [MargaretPabustan/Smart-Study-Planner-OOP](https://github.com/24020804-MargaretPabustan/Smart-Study-Planner-OOP)
+- **Study dashboard:** Shows all, pending, and completed task counts.
+- **Task management:** Add, edit, complete, and delete tasks. Edit a task’s title, description, subject, deadline, difficulty, and estimated study hours.
+- **Deadline validation:** New and edited tasks must have a deadline of today or later.
+- **Machine-learning priority suggestions:** Predicts High, Medium, or Low priority from the task deadline, difficulty, subject priority, and estimated hours. Pending tasks display colored priority badges and are ordered High → Medium → Low.
+- **Completed task list:** Completed tasks remain visible in their own section; their priority badges are hidden.
+- **Model insights:** When there is at least one task, the dashboard displays the model’s test accuracy, confusion matrix, classification report, and feature importance.
+- **OOP planner components:** `planner.py` defines Student, Subject, Task, StudySession, Reminder, and Planner classes for organising related planner data and providing schedule utilities.
 
-**Project Demo Videos:**
+## How the priority model works
 
-**Tech Stack:**
-Python, Jupyter Notebook, datetime
+The model reads its example data from `data/study_data.csv`. The four input features are:
 
----
+| Feature | Meaning |
+| --- | --- |
+| `days_until_deadline` | Days from today until the task deadline |
+| `difficulty` | Difficulty level from 1 (Easy) to 3 (Hard) |
+| `subject_priority` | Priority assigned to the task’s subject |
+| `estimated_hours` | Expected study time for the task |
 
-## Project Motivation
+The Decision Tree primarily uses the number of days until a task's deadline to determine its priority.
 
-Students often need to manage multiple subjects, deadlines and study commitments at the same time. This project was developed as a simplified study planning system to demonstrate how OOP can be used to model and manage these academic activities.
+`ai_recommender.py` makes a stratified 80/20 train/test split, trains a Decision Tree classifier with a maximum depth of 4, and reports evaluation metrics. The Streamlit app uses the trained model to predict priorities for newly added and edited tasks.
 
-The system is designed to:
+The CSV contains 30 illustrative examples. Model metrics are educational demonstrations based on a small holdout set; they should not be interpreted as evidence of real-world accuracy.
 
-* Organise academic tasks under specific subjects
-* Track task deadlines and completion status
-* Associate study sessions with individual tasks
-* Create and simulate task reminders
-* Prioritise tasks based on predefined rules
-* Generate a consolidated study schedule
+## Project structure
 
----
-
-## Key Features
-
-### Task Management
-
-* Create academic tasks with titles, descriptions, deadlines and completion status
-* Update task titles, descriptions and deadlines
-* Mark tasks as complete
-* Check whether a task's deadline has passed
-
-### Subject Organisation
-
-* Create subjects with configurable priority levels
-* Organise multiple tasks under individual subjects
-* Link tasks back to their associated subjects
-
-### Study Session Management
-
-* Create study sessions associated with specific tasks
-* Store study session dates and durations
-* Update study session details
-* Simulate session cancellation through console output
-
-### Reminder System
-
-* Create reminders linked to individual tasks
-* Store reminder messages and scheduled date/time
-* Simulate sending reminders through console output
-
-### Task Prioritisation
-
-* Automatically sort tasks based on:
-
-  * Subject priority
-  * Task completion status
-  * Deadline
-
-### Study Session Suggestions
-
-* Automatically create study sessions for tasks that do not already have one
-* Apply a default study duration and starting date
-
-### Schedule Generation
-
-* Generate a schedule containing:
-
-  * Task titles
-  * Subjects
-  * Deadlines
-  * Completion status
-  * Associated study sessions
-
-### Deadline Tracking
-
-* Use Python's `datetime` functionality to compare task deadlines against the current date and identify overdue tasks.
-
----
-
-## OOP Implementation
-
-### Encapsulation
-
-Private attributes are used within each class, with getter and setter methods providing controlled access to object data.
-
-### Abstraction
-
-Task management, scheduling, reminders and prioritisation are encapsulated within dedicated class methods, allowing functionality to be performed without directly manipulating internal object data.
-
-### Object Collaboration
-
-The system uses multiple interacting objects to represent different aspects of the study planner:
-
-* **Student** manages multiple subjects
-* **Subject** manages multiple tasks
-* **Task** can be associated with a study session and subject
-* **StudySession** is associated with a task
-* **Reminder** is associated with a task
-* **Planner** operates across the student's tasks to generate schedules, prioritise tasks and suggest study sessions
-
-### Object Relationships
-
-The application models relationships between objects through object references:
-
-**Student → Subject → Task → StudySession**
-
-**Task → Reminder**
-
-This demonstrates how related objects can collaborate within an object-oriented system.
-
----
-
-## Class Overview
-
-### Student
-
-Represents a student who manages their subjects and academic tasks.
-
-**Attributes:**
-
-* `studentId`
-* `name`
-* `email`
-* `subjects`
-
-**Key Methods:**
-
-* `addSubject()`
-* `getSubjects()`
-* `getTasks()`
-* `getSimpleSchedule()`
-
-### Subject
-
-Represents an academic subject containing multiple tasks and a priority level.
-
-**Attributes:**
-
-* `subjectId`
-* `name`
-* `priority`
-* `tasks`
-
-**Key Methods:**
-
-* `addTask()`
-* `getTasks()`
-* `setName()`
-* `setPriority()`
-
-### Task
-
-Represents an individual academic task.
-
-**Attributes:**
-
-* `taskId`
-* `title`
-* `description`
-* `deadline`
-* `status`
-* `studySession`
-* `subject`
-
-**Key Methods:**
-
-* `markComplete()`
-* `updateDeadline()`
-* `isOverdue()`
-* `setSubject()`
-* `setStudySession()`
-
-### StudySession
-
-Represents a study session associated with a specific task.
-
-**Attributes:**
-
-* `sessionId`
-* `date`
-* `duration`
-* `task`
-
-**Key Methods:**
-
-* `schedule()`
-* `update()`
-* `cancel()`
-
-> **Note:** The `cancel()` method currently simulates cancellation by returning a confirmation message; it does not remove the study session object.
-
-### Reminder
-
-Represents a reminder associated with a specific task.
-
-**Attributes:**
-
-* `reminderId`
-* `message`
-* `dateTime`
-* `task`
-
-**Key Methods:**
-
-* `schedule()`
-* `sendReminder()`
-
-> **Note:** Reminders are simulated through console output and do not generate real notifications.
-
-### Planner
-
-Handles scheduling, task prioritisation and study session suggestions for a student.
-
-**Attributes:**
-
-* `student`
-
-**Key Methods:**
-
-* `generateSchedule()`
-* `prioritizeTasks()`
-* `suggestStudySession()`
-
----
-
-## Technical Highlights
-
-* Used Python's `datetime` module for deadline parsing and overdue checking
-* Implemented sorting logic using subject priority, completion status and deadline
-* Used object references to establish relationships between classes
-* Automatically generated study sessions for tasks without existing sessions
-* Implemented update functionality for task and study session details
-* Used conditional checks to handle tasks without scheduled study sessions
-* Developed the application as a fully **in-memory system**
-* Implemented a **console-based simulation** rather than a graphical or web-based interface
-
----
-
-## Limitations
-
-As a console-based academic project, the system has several limitations:
-
-* No persistent storage; data resets when the program terminates
-* No database integration
-* Study sessions are not integrated with a real calendar
-* Suggested study sessions use a basic default duration and date
-* Reminders are simulated and do not send real notifications
-* Task prioritisation uses predefined rules rather than AI or predictive algorithms
-* No graphical or web-based user interface
-
----
-
-## Installation & Usage
-
-### 1. Install Python
-
-Ensure that **Python 3.x** is installed on your system.
-
-### 2. Clone the Repository
-
-```bash
-git clone https://github.com/24020804-MargaretPabustan/Smart-Study-Planner-OOP
+```text
+SmartStudyAI/
+├── app.py                  # Streamlit dashboard and task workflow
+├── ai_recommender.py       # Decision Tree training, prediction, and feature importance
+├── planner.py              # OOP classes for tasks, subjects, students, sessions, and reminders
+├── requirements.txt        # Python dependencies
+├── data/
+│   └── study_data.csv      # Illustrative labeled examples for model training
+└── .streamlit/
+    └── config.toml         # Light theme and dashboard colors
 ```
 
-### 3. Navigate to the Project Folder
+## Setup and run
 
-```bash
-cd Smart-Study-Planner-OOP
+Use Python 3 and run these commands from the project directory.
+
+### Windows PowerShell
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-### 4. Run the Program
+### macOS or Linux
 
 ```bash
-python study_planner.py
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
----
+Streamlit prints a local URL in the terminal when the app starts. Open that URL in a browser. If PowerShell blocks virtual-environment activation, either adjust the local execution policy or run the commands using the virtual environment’s Python executable directly.
 
-## What I Learned
+## Data and current scope
 
-Developing this project strengthened my understanding of **object-oriented programming and software design** through practical implementation.
+- Task objects and their saved model inputs are stored in Streamlit session state. They are available during the active app session but are **not persisted to a database or file**, so they may be lost when the session or server restarts.
+- `study_data.csv` is the model’s training dataset; it is not a task database.
+- The OOP `StudySession`, `Reminder`, and `Planner` utilities are defined in `planner.py`; the current Streamlit interface does not expose a workflow for scheduling sessions or sending reminders.
+- Reminders are not connected to an external notification service.
 
-### 1. Object-Oriented Design
+## Main modules
 
-I learned how to break a problem into multiple classes with distinct responsibilities instead of implementing the entire system in a single script.
+### `app.py`
 
-### 2. Encapsulation
+Builds the styled Streamlit dashboard, initializes a sample student and Mathematics, Science, and Programming subjects, and handles task creation, editing, completion, deletion, priority display, and model-insight rendering.
 
-Using private attributes and getter/setter methods helped me understand how encapsulation can be used to control access to object data.
+### `ai_recommender.py`
 
-### 3. Object Relationships
+Loads the CSV training data, fits and evaluates the Decision Tree, predicts task priority, and returns feature-importance values.
 
-I learned how objects can interact and reference one another to represent real-world relationships, such as subjects containing tasks and tasks being associated with study sessions.
+### `planner.py`
 
-### 4. Date and Time Handling
+Contains the object-oriented planner model:
 
-Using Python's `datetime` module allowed me to implement deadline parsing, date comparison and overdue checking.
-
-### 5. Rule-Based Prioritisation
-
-I implemented a sorting system that prioritises tasks according to subject priority, completion status and deadline. This helped me understand how business rules can be translated into program logic.
-
-### 6. Handling Missing Study Sessions
-
-I learned how conditional checks can be used to safely handle tasks that do not have an associated study session, preventing errors when generating schedules.
-
-### 7. Understanding System Limitations
-
-Building the project as an in-memory console application also helped me recognise the limitations of non-persistent systems and the role that databases, real-time notifications and user interfaces would play in a more complete application.
-
----
-
-## Summary
-
-The Smart Study Planner demonstrates how **Python OOP principles can be applied to a realistic academic planning scenario**. Through six interacting classes, the project implements task management, subject organisation, study session scheduling, reminders, deadline tracking and rule-based task prioritisation.
-
-While intentionally simplified for an academic project, the system provides practical experience in **class design, encapsulation, object relationships, data handling and basic scheduling logic**.
+- **Student:** Holds subjects and retrieves tasks across them.
+- **Subject:** Stores a subject name, priority, and its tasks.
+- **Task:** Stores task details and status; includes update, completion, and overdue-check methods.
+- **StudySession:** Represents a study session associated with a task.
+- **Reminder:** Represents a reminder associated with a task; it does not send real notifications.
+- **Planner:** Provides schedule generation, rule-based task ordering, and suggested study sessions.
